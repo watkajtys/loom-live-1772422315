@@ -1,85 +1,143 @@
 <!DOCTYPE html>
-<html class="light" lang="en"><head>
+<html class="dark" lang="en"><head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Mise: Quiet Focus Prep Mode</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,500&amp;family=Space+Grotesk:wght@300;400;500;700&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<title>Moat: Sealed Monolith Variant</title>
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Playfair+Display:ital,wght@0,400;1,400&amp;family=Cinzel:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
 <script id="tailwind-config">
         tailwind.config = {
             darkMode: "class",
             theme: {
                 extend: {
                     colors: {
-                        "alabaster": "#F0F2F0","charcoal": "#333333","cobalt": "#0047AB","cobalt-light": "#E6F0FF",
-                        "stone-soft": "#EBECEB",
+                        "primary": "#64748b",
+                        "stone-dark": "#1c1917",
+                        "stone-light": "#292524",
+                        "iron": "#44403c",
+                        "rust": "#78350f",
+                        "void": "#0c0a09",
                     },
                     fontFamily: {
-                        "sans": ["Space Grotesk", "sans-serif"],
+                        "display": ["Inter", "sans-serif"],
                         "serif": ["Playfair Display", "serif"],
+                        "monolith": ["Cinzel", "serif"],
                     },
-                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
-                    animation: {
-                        'pulse-once': 'pulse-glow 2s ease-out forwards',
+                    backgroundImage: {
+                        'stone-texture': "url('https://www.transparenttextures.com/patterns/concrete-wall.png')",
+                        'dark-landscape': 'linear-gradient(to bottom, #0c0a09 0%, #1c1917 100%)',
                     },
-                    keyframes: {
-                        'pulse-glow': {
-                            '0%': { boxShadow: 'inset 0 0 0 0px rgba(0, 71, 171, 0)' },
-                            '50%': { boxShadow: 'inset 0 0 50px 0px rgba(0, 71, 171, 0.1)' },
-                            '100%': { boxShadow: 'inset 0 0 0 0px rgba(0, 71, 171, 0)' },
-                        }
+                    boxShadow: {
+                        'monolith': '0 25px 50px -12px rgba(0, 0, 0, 0.9), 0 0 100px rgba(0,0,0,0.8) inset',
+                        'engraved': 'inset 2px 2px 5px rgba(0,0,0,0.8), inset -1px -1px 1px rgba(255,255,255,0.05)',
                     }
                 },
             },
         }
     </script>
+<style>.monolith-container {
+            perspective: 1200px;
+            transform-style: preserve-3d;
+        }
+        .monolith {
+            transform: rotateX(5deg);background-color: #1c1917;
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23292524' fill-opacity='0.1' fill-rule='evenodd'/%3E%3C/svg%3E");
+            box-shadow: 
+                -20px 0 30px -10px rgba(0,0,0,0.8),20px 0 30px -10px rgba(0,0,0,0.8),0 0 0 1px #292524;}
+        .monolith::before {content: '';
+            position: absolute;
+            top: -20px;
+            left: 0;
+            width: 100%;
+            height: 20px;
+            background: #292524;
+            transform-origin: bottom;
+            transform: skewX(0deg);filter: brightness(1.2);
+        }
+        .iron-door {
+            background: repeating-linear-gradient(
+                90deg,
+                #292524,
+                #292524 10px,
+                #1c1917 10px,
+                #1c1917 20px
+            );
+            border-bottom: 4px solid #0c0a09;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.8);
+            transition: height 1.5s cubic-bezier(0.25, 1, 0.5, 1);
+        }.engraved-input textarea {
+            background: transparent;
+            color: #d6d3d1;
+            font-family: 'Cinzel', serif;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.8);
+        }
+        .engraved-input textarea::placeholder {
+            color: #57534e;
+            font-family: 'Inter', sans-serif;
+            text-shadow: none;
+            font-style: italic;
+        }.seal-trigger:active ~ .iron-door-container .iron-door {
+            height: 100%;
+        }
+        .ambient-dust {
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.05'/%3E%3C/svg%3E");
+        }
+    </style>
 </head>
-<body class="bg-alabaster text-charcoal font-sans min-h-screen flex flex-col overflow-hidden selection:bg-cobalt/20 selection:text-cobalt">
-<div class="relative flex h-screen w-full flex-col items-center justify-between cursor-pointer animate-pulse-once group transition-colors duration-700">
-<div class="relative z-10 w-full max-w-7xl px-8 pt-8 md:pt-12 flex flex-col items-center">
-<div class="flex flex-wrap justify-center gap-2 md:gap-3">
-<div class="flex h-8 items-center justify-center rounded-full bg-white border border-stone-200 px-4 transition-colors">
-<span class="text-charcoal/60 text-xs font-medium uppercase tracking-wide">2 Cloves Garlic</span>
+<body class="bg-void font-display min-h-screen overflow-hidden flex flex-col relative selection:bg-stone-700 selection:text-white">
+<div class="fixed inset-0 z-0 pointer-events-none">
+<div class="absolute inset-0 bg-gradient-to-t from-stone-900 via-void to-void"></div>
+<div class="absolute bottom-0 w-full h-1/2 bg-[url('https://www.transparenttextures.com/patterns/black-felt.png')] opacity-30"></div>
+<div class="absolute inset-0 ambient-dust opacity-30 mix-blend-overlay"></div>
+<div class="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_0%,#000000_90%)]"></div>
 </div>
-<div class="flex h-8 items-center justify-center rounded-full bg-cobalt-light border border-cobalt/30 px-4 shadow-sm">
-<span class="text-cobalt text-xs font-bold uppercase tracking-wide">400g Pasta</span>
-</div>
-<div class="flex h-8 items-center justify-center rounded-full bg-white border border-stone-200 px-4 transition-colors">
-<span class="text-charcoal/60 text-xs font-medium uppercase tracking-wide">Fresh Basil</span>
-</div>
-<div class="flex h-8 items-center justify-center rounded-full bg-white border border-stone-200 px-4 transition-colors">
-<span class="text-charcoal/60 text-xs font-medium uppercase tracking-wide">Olive Oil</span>
-</div>
-<div class="flex h-8 items-center justify-center rounded-full bg-white border border-stone-200 px-4 transition-colors">
-<span class="text-charcoal/60 text-xs font-medium uppercase tracking-wide">Reserved Water</span>
+<div class="fixed top-8 left-8 z-30 mix-blend-difference">
+<div class="flex items-center gap-3 opacity-40 hover:opacity-80 transition-opacity duration-500 cursor-default group">
+<div class="w-1.5 h-1.5 rounded-sm bg-stone-400 rotate-45 group-hover:bg-white transition-colors"></div>
+<span class="text-xs font-monolith tracking-[0.3em] text-stone-400 group-hover:text-white uppercase">Moat</span>
 </div>
 </div>
+<div class="fixed top-8 right-8 z-30">
+<button class="p-2 text-stone-500 hover:text-stone-200 transition-colors duration-300">
+<span class="material-symbols-outlined font-light text-2xl">close</span>
+</button>
 </div>
-<div class="relative z-10 flex-1 flex flex-col items-center justify-center px-6 max-w-3xl mx-auto w-full text-center">
-<div class="mb-6 text-cobalt opacity-80">
-<span class="material-symbols-outlined text-4xl md:text-5xl font-light">skillet</span>
-</div>
-<h1 class="text-charcoal text-4xl md:text-6xl font-bold leading-tight tracking-tight mb-6">
-                Toss the pasta with the emulsified sauce and a splash of reserved water.
+<main class="relative z-10 flex flex-col items-center justify-end h-screen w-full pb-0 overflow-hidden monolith-container">
+<div class="relative w-full max-w-lg h-[85vh] monolith flex flex-col items-center pt-24 pb-12 px-8 rounded-t-sm shadow-monolith border-x border-t border-white/5 transition-transform duration-1000">
+<div class="mb-16 text-center w-full">
+<div class="w-px h-16 bg-gradient-to-b from-transparent via-stone-600 to-transparent mx-auto mb-6"></div>
+<h1 class="font-monolith text-lg text-stone-500 tracking-[0.5em] uppercase opacity-60">
+                The Lockbox
             </h1>
-<div class="w-12 h-px bg-cobalt/20 my-4"></div>
-<p class="text-charcoal/70 font-serif italic text-xl md:text-2xl leading-relaxed max-w-xl">
-                Aim for a glossy texture. If it looks dry, add another tablespoon of pasta water.
-            </p>
 </div>
-<div class="relative z-10 w-full pb-10 flex flex-col items-center justify-end">
-<div class="flex items-center gap-6 text-charcoal/40 transition-opacity duration-300 group-hover:text-charcoal/60">
-<button aria-label="Previous Step" class="p-3 hover:text-cobalt hover:bg-cobalt/5 rounded-full transition-colors">
-<span class="material-symbols-outlined text-2xl">arrow_back</span>
+<div class="w-full flex-grow relative group engraved-input">
+<div class="absolute inset-0 bg-stone-950/40 rounded-sm shadow-engraved border border-white/5 pointer-events-none"></div>
+<textarea autofocus="" class="relative w-full h-full bg-transparent border-0 focus:ring-0 p-8 text-center text-xl md:text-2xl font-light resize-none outline-none leading-relaxed transition-all duration-500 z-10" placeholder="Carve your burdens here..." spellcheck="false"></textarea>
+<div class="absolute top-0 left-0 right-0 h-0 bg-stone-800 z-20 iron-door-container pointer-events-none overflow-hidden rounded-sm">
+<div class="w-full h-full iron-door relative">
+<div class="absolute bottom-4 left-4 w-2 h-2 rounded-full bg-black/40 shadow-sm border border-white/5"></div>
+<div class="absolute bottom-4 right-4 w-2 h-2 rounded-full bg-black/40 shadow-sm border border-white/5"></div>
+<div class="absolute bottom-1/2 left-1/2 -translate-x-1/2 translate-y-1/2 text-stone-900 drop-shadow-md">
+<span class="material-symbols-outlined text-6xl opacity-30">lock</span>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-12 w-full flex justify-center pb-8">
+<button class="seal-trigger group relative flex items-center justify-center w-full py-4 bg-[#151210] hover:bg-[#1f1c1a] border border-white/5 shadow-[inset_0_2px_4px_rgba(0,0,0,0.6)] active:shadow-[inset_0_4px_8px_rgba(0,0,0,0.9)] active:translate-y-[1px] transition-all duration-200">
+<span class="material-symbols-outlined text-stone-600 group-hover:text-stone-400 mr-3 text-lg transition-colors duration-300">
+                    lock_open
+                </span>
+<span class="font-monolith text-stone-500 group-hover:text-stone-300 text-xs tracking-[0.3em] uppercase transition-colors duration-300">
+                    Seal the Monolith
+                </span>
+<div class="absolute bottom-0 left-0 right-0 h-[1px] bg-white/5"></div>
 </button>
-<div class="text-xs font-bold tracking-widest font-sans uppercase">Step 4 of 6</div>
-<button aria-label="Next Step" class="p-3 hover:text-cobalt hover:bg-cobalt/5 rounded-full transition-colors">
-<span class="material-symbols-outlined text-2xl">arrow_forward</span>
-</button>
 </div>
+<div class="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-black via-transparent to-transparent opacity-80 pointer-events-none"></div>
 </div>
-<div class="absolute inset-0 z-0 opacity-[0.03] pointer-events-none mix-blend-multiply" style="background-image: url('data:image/svg+xml,%3Csvg viewBox=%220 0 200 200%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22noiseFilter%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.8%22 numOctaves=%223%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23noiseFilter)%22/%3E%3C/svg%3E');"></div>
-</div>
+<div class="absolute bottom-0 w-full max-w-lg h-12 bg-black blur-2xl opacity-80 z-0 transform scale-x-110"></div>
+</main>
 
 </body></html>
